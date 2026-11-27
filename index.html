@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Валерия Белая — Тренажёр ЕГЭ (Профильная математика)</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #181a20;
+      --muted: #5c6270;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --border: #e2e6ef;
+      --grid-line: rgba(37, 99, 235, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px 14px 60px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .brand-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:hover { border-color: #cbd5e1; background: #f8fafc; }
+    .btn:disabled { opacity: 0.65; cursor: default; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    .btn-success {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+
+    .student-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+      margin-bottom: 22px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 600px) {
+      .student-grid { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 28px 0 14px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .task-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      margin-bottom: 16px;
+    }
+
+    .task-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .task-num {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--accent);
+    }
+
+    .task-badge {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .task-text {
+      font-size: 15.5px;
+      margin-bottom: 14px;
+    }
+
+    .drawing-box {
+      margin: 14px 0 16px;
+      background: #fafcff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .answer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .answer-input {
+      max-width: 240px;
+      font-weight: 600;
+    }
+
+    .status-pill {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .status-ok { background: var(--ok-bg); color: var(--ok); }
+    .status-err { background: var(--err-bg); color: var(--err); }
+
+    .submit-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-top: 26px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    .result-banner {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+    }
+
+    .delivery-success { color: var(--ok); }
+
+    .score-big {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    pre.report-preview {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-top: 12px;
+    }
+
+    .modal-card {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: min(480px, calc(100% - 32px));
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-card::backdrop { background: rgba(15, 23, 42, 0.45); }
+    .modal-card h2 { margin: 0 0 8px; font-size: 19px; }
+    .modal-card p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+
+    .link-box {
+      background: #f1f5f9;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      word-break: break-all;
+      border: 1px solid #cbd5e1;
+      margin-top: 8px;
+    }
+
+    .hint-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div>
+        <div class="brand-label">Валерия Белая</div>
+        <h1>Тренировочный вариант ЕГЭ · Профильная математика</h1>
+        <p class="subtitle">Часть 1 (№ 1–12) — автопроверка и отправка отчёта · Часть 2 (№ 13–19) — сдаётся в личку</p>
+      </div>
+      <button type="button" class="btn" id="openEmailModalBtn">Почта учителя</button>
+    </div>
+
+    <div class="student-panel">
+      <div class="student-grid">
+        <div>
+          <label for="studentName">Имя и фамилия ученика *</label>
+          <input type="text" id="studentName" required placeholder="Например: Анна Смирнова" autocomplete="name" />
+        </div>
+        <button type="button" class="btn" id="clearAnswersBtn">Очистить ответы</button>
+      </div>
+      <div class="hint-note">При отправке имя, ответы и балл передаются через FormSubmit на почту учителя <span id="teacherEmailStatus"></span>.</div>
+    </div>
+
+    <div class="section-title">Часть 1 · Задания с кратким ответом (№ 1–12)</div>
+    <div id="part1Container">
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 1</span><span class="task-badge">1 балл · краткий ответ</span></div>
+        <div class="task-text">В треугольнике ABC AB = BC, AC = 15, sin C = 0,8. Найти AB.</div>
+        <div class="answer-row">
+          <input type="text" class="answer-input" id="ans_1" data-answer="12.5" aria-label="Ответ на задание № 1" placeholder="Введите ответ" autocomplete="off" />
+          <span class="status-pill" id="status_1" hidden></span>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 2</span><span class="task-badge">1 балл · краткий ответ</span></div>
+        <div class="task-text">Даны векторы a и b. При этом |a| = 1, |b| = 2, угол между векторами a и b равен 60°. Найдите длину вектора 2a − b.</div>
+        <div class="answer-row">
+          <input type="text" class="answer-input" id="ans_2" data-answer="2" aria-label="Ответ на задание № 2" placeholder="Введите ответ" autocomplete="off" />
+          <span class="status-pill" id="status_2" hidden></span>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 3</span><span class="task-badge">1 балл · краткий ответ</span></div>
+        <div class="task-text">Рёбра правильного тетраэдра равны 4. Найдите площадь сечения, проходящего через середины четырёх его рёбер.</div>
+        <div class="drawing-box">
+          <svg width="240" height="175" viewBox="0 0 240 175" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж к заданию 3">
+            <line x1="120" y1="20" x2="148" y2="112" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" />
+            <line x1="52" y1="138" x2="148" y2="112" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" />
+            <line x1="192" y1="138" x2="148" y2="112" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" />
+            <polygon points="86,79 134,66 170,125 122,138" fill="rgba(37, 99, 235, 0.16)" stroke="#2563eb" stroke-width="2" />
+            <polygon points="120,20 52,138 192,138" fill="none" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+            <line x1="120" y1="20" x2="192" y2="138" stroke="#0f172a" stroke-width="2" />
+          </svg>
+        </div>
+        <div class="answer-row">
+          <input type="text" class="answer-input" id="ans_3" data-answer="4" aria-label="Ответ на задание № 3" placeholder="Введите ответ" autocomplete="off" />
+          <span class="status-pill" id="status_3" hidden></span>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 4</span><span class="task-badge">1 балл · краткий ответ</span></div>
+        <div class="task-text">Два лыжника едут по одной и той же трассе. Первый лыжник на развилке случайным образом выбирает одну из пяти трасс. Найдите вероятность, что второй лыжник на этой же развилке выберет ту же самую трассу, что выбрал первый. (Второй лыжник также выбирает трассу случайным образом).</div>
+        <div class="answer-row">
+          <input type="text" class="answer-input" id="ans_4" data-answer="0.2" aria-label="Ответ на задание № 4" placeholder="Введите ответ" autocomplete="off" />
+          <span class="status-pill" id="status_4" hidden></span>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 5</span><span class="task-badge">1 балл · краткий ответ</span></div>
+        <div class="task-text">В городе 45% взрослого населения — женщины. Пенсионеры составляют 12,75% взрослого населения, причём доля пенсионеров среди женщин равна 10%. Для социологического опроса выбран случайным образом мужчина, проживающий в этом городе. Найдите вероятность события «выбранный мужчина является пенсионером».</div>
+        <div class="answer-row">
+          <input type="text" class="answer-input" id="ans_5" data-answer="0.15" aria-label="Ответ на задание № 5" placeholder="Введите ответ" autocomplete="off" />
+          <span class="status-pill" id="status_5" hidden></span>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 6</span><span class="task-badge">1 балл · краткий ответ</span></div>
+        <div class="task-text">Найдите корень уравнения 4·sin(3π/2 + πx/12) = −√12. В ответе запишите наибольший отрицательный корень.</div>
+        <div class="answer-row">
+          <input type="text" class="answer-input" id="ans_6" data-answer="-2" aria-label="Ответ на задание № 6" placeholder="Введите ответ" autocomplete="off" />
+          <span class="status-pill" id="status_6" hidden></span>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 7</span><span class="task-badge">1 балл · краткий ответ</span></div>
+        <div class="task-text">Найдите значение выражения (2xy / (2x − y)) · (4x/y − y/x) при x = 2·∛9 − 3, y = −2·∛72 − 2.</div>
+        <div class="answer-row">
+          <input type="text" class="answer-input" id="ans_7" data-answer="-16" aria-label="Ответ на задание № 7" placeholder="Введите ответ" autocomplete="off" />
+          <span class="status-pill" id="status_7" hidden></span>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 8</span><span class="task-badge">1 балл · краткий ответ</span></div>
+        <div class="task-text">На рисунке изображены график функции y = F(x) — одной из первообразных функции f(x) и касательная к нему в точке с абсциссой x₀. Найдите значение функции f(x) в точке x₀.</div>
+        <div class="drawing-box">
+          <svg width="310" height="230" viewBox="0 0 310 230" xmlns="http://www.w3.org/2000/svg" aria-label="График к заданию 8">
+            <defs><pattern id="grid8" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="1" /></pattern></defs>
+            <rect x="10" y="10" width="280" height="200" fill="#ffffff" stroke="#cbd5e1" />
+            <rect x="10" y="10" width="280" height="200" fill="url(#grid8)" />
+            <line x1="10" y1="110" x2="286" y2="110" stroke="#0f172a" stroke-width="1.6" />
+            <polygon points="288,110 281,106.5 281,113.5" fill="#0f172a" />
+            <line x1="110" y1="206" x2="110" y2="14" stroke="#0f172a" stroke-width="1.6" />
+            <polygon points="110,12 106.5,19 113.5,19" fill="#0f172a" />
+            <text x="278" y="125" font-size="13" font-weight="700" fill="#0f172a">x</text>
+            <text x="117" y="24" font-size="13" font-weight="700" fill="#0f172a">y</text>
+            <text x="97" y="124" font-size="12" font-weight="600" fill="#0f172a">0</text>
+            <text x="126" y="124" font-size="12" font-weight="600" fill="#0f172a">1</text>
+            <line x1="130" y1="107" x2="130" y2="113" stroke="#0f172a" stroke-width="1.5" />
+            <text x="98" y="94" font-size="12" font-weight="600" fill="#0f172a">1</text>
+            <line x1="107" y1="90" x2="113" y2="90" stroke="#0f172a" stroke-width="1.5" />
+             <path d="M 105 112 C 123 111, 134 102, 150 90 C 166 78, 187 55, 204 22" fill="none" stroke="#0f172a" stroke-width="2" />
+            <line x1="50" y1="165" x2="250" y2="15" stroke="#2563eb" stroke-width="1.8" />
+            <circle cx="150" cy="90" r="3.5" fill="#2563eb" />
+            <line x1="150" y1="90" x2="150" y2="110" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 3" />
+            <text x="145" y="125" font-size="12" font-weight="700" fill="#2563eb">x₀</text>
+            <text x="48" y="196" font-size="14" font-weight="700" fill="#0f172a">y = F(x)</text>
+          </svg>
+        </div>
+        <div class="answer-row">
+          <input type="text" class="answer-input" id="ans_8" data-answer="0.75" aria-label="Ответ на задание № 8" placeholder="Введите ответ" autocomplete="off" />
+          <span class="status-pill" id="status_8" hidden></span>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 9</span><span class="task-badge">1 балл · краткий ответ</span></div>
+        <div class="task-text">Груз массой 0,04 кг колеблется на пружине. Его скорость v меняется по закону v = v₀·sin(2πt / T), где t — время с момента начала колебаний, T = 24 с — период колебаний, v₀ = 1 м/с. Кинетическая энергия E (в джоулях) груза вычисляется по формуле E = mv² / 2, где m — масса груза в килограммах, v — скорость груза в м/с. Найдите кинетическую энергию груза через 2 секунды после начала колебаний. Ответ дайте в джоулях.</div>
+        <div class="answer-row">
+          <input type="text" class="answer-input" id="ans_9" data-answer="0.005" aria-label="Ответ на задание № 9" placeholder="Введите ответ" autocomplete="off" />
+          <span class="status-pill" id="status_9" hidden></span>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 10</span><span class="task-badge">1 балл · краткий ответ</span></div>
+        <div class="task-text">Первый аппарат изготавливает в час в два раза больше кексов, чем второй. Работая вместе, эти два аппарата выполнили половину заказа, а затем первый аппарат сломался, и работу над заказом продолжил только второй. Известно, что второй аппарат в итоге изготовил на 700 кексов больше первого. Общее время выполнения заказа составило 20 часов. На сколько кексов больше в час изготавливал первый аппарат по сравнению со вторым?</div>
+        <div class="answer-row">
+          <input type="text" class="answer-input" id="ans_10" data-answer="70" aria-label="Ответ на задание № 10" placeholder="Введите ответ" autocomplete="off" />
+          <span class="status-pill" id="status_10" hidden></span>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 11</span><span class="task-badge">1 балл · краткий ответ</span></div>
+        <div class="task-text">На рисунке изображён график функции вида f(x) = −|ax + b| + c, где числа a, b и c — целые. Найдите f(81).</div>
+        <div class="drawing-box">
+          <svg width="290" height="250" viewBox="0 0 290 250" xmlns="http://www.w3.org/2000/svg" aria-label="График к заданию 11">
+            <defs><pattern id="grid11" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="1" /></pattern></defs>
+            <rect x="10" y="10" width="260" height="220" fill="#ffffff" stroke="#cbd5e1" />
+            <rect x="10" y="10" width="260" height="220" fill="url(#grid11)" />
+            <line x1="10" y1="190" x2="266" y2="190" stroke="#0f172a" stroke-width="1.6" />
+            <polygon points="268,190 261,186.5 261,193.5" fill="#0f172a" />
+            <line x1="70" y1="226" x2="70" y2="14" stroke="#0f172a" stroke-width="1.6" />
+            <polygon points="70,12 66.5,19 73.5,19" fill="#0f172a" />
+            <text x="256" y="206" font-size="13" font-weight="700" fill="#0f172a">x</text>
+            <text x="78" y="24" font-size="13" font-weight="700" fill="#0f172a">y</text>
+            <text x="57" y="204" font-size="12" font-weight="600" fill="#0f172a">0</text>
+            <text x="86" y="204" font-size="12" font-weight="600" fill="#0f172a">1</text>
+            <line x1="90" y1="187" x2="90" y2="193" stroke="#0f172a" stroke-width="1.5" />
+            <text x="57" y="174" font-size="12" font-weight="600" fill="#0f172a">1</text>
+            <line x1="67" y1="170" x2="73" y2="170" stroke="#0f172a" stroke-width="1.5" />
+            <polyline points="70,230 110,70 150,230" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="answer-row">
+          <input type="text" class="answer-input" id="ans_11" data-answer="-310" aria-label="Ответ на задание № 11" placeholder="Введите ответ" autocomplete="off" />
+          <span class="status-pill" id="status_11" hidden></span>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 12</span><span class="task-badge">1 балл · краткий ответ</span></div>
+        <div class="task-text">Найдите наименьшее значение функции y = |x − 5| + |x − 4| на отрезке [0; 10].</div>
+        <div class="answer-row">
+          <input type="text" class="answer-input" id="ans_12" data-answer="1" aria-label="Ответ на задание № 12" placeholder="Введите ответ" autocomplete="off" />
+          <span class="status-pill" id="status_12" hidden></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Часть 2 · Задания с развёрнутым ответом (№ 13–19)</div>
+    <div id="part2Container">
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 13</span><span class="task-badge">Часть 2 · отправка в личку</span></div>
+        <div class="task-text">а) Решите уравнение 2·sin³x − √2·cos(2x) + sin x = −√2. б) Укажите корни этого уравнения, принадлежащие промежутку [3π/2; 3π].</div>
+        <div class="hint-note" style="margin-top:0;">Прикрепите фото или скан решения в личном сообщении преподавателю.</div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 14</span><span class="task-badge">Часть 2 · отправка в личку</span></div>
+        <div class="task-text">Дана пирамида SABC, в которой SC = SB = AB = AC = √17, а также SA = BC = 2√3. А) Докажите, что ребро SA перпендикулярно ребру BC. Б) Найдите расстояние между рёбрами BC и SA.</div>
+        <div class="hint-note" style="margin-top:0;">Прикрепите фото или скан решения в личном сообщении преподавателю.</div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 15</span><span class="task-badge">Часть 2 · отправка в личку</span></div>
+        <div class="task-text">Решите неравенство (x² + x − 2) / (x − 5) + (x + 2) / (x² − 7x + 10) ≥ 0.</div>
+        <div class="hint-note" style="margin-top:0;">Прикрепите фото или скан решения в личном сообщении преподавателю.</div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 16</span><span class="task-badge">Часть 2 · отправка в личку</span></div>
+        <div class="task-text">Агата Артуровна в начале некоторого года взяла кредит в банке на 4 года на сумму 7 320 000 рублей. Условия возврата кредита таковы: в конце каждого года банк увеличивает текущую сумму долга на 20%. Агата Артуровна хочет выплатить весь долг двумя равными платежами — в конце второго и четвёртого годов. При этом платежи в каждом случае выплачиваются после начисления процентов. Сколько рублей составит каждый из этих платежей?</div>
+        <div class="hint-note" style="margin-top:0;">Прикрепите фото или скан решения в личном сообщении преподавателю.</div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 17</span><span class="task-badge">Часть 2 · отправка в личку</span></div>
+        <div class="task-text">В прямоугольном треугольнике ABC точки M и N — середины катетов AC и BC соответственно. CH — высота, точка H делит гипотенузу AB в отношении 2 : 1 считая от вершины A. Точка Q — точка пересечения прямых MH и CB, а точка P — точка пересечения прямых HN и AC. а) Докажите, что CHQP — равнобедренная трапеция. б) Найдите площадь CHQP, если AH = 2.</div>
+        <div class="hint-note" style="margin-top:0;">Прикрепите фото или скан решения в личном сообщении преподавателю.</div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 18</span><span class="task-badge">Часть 2 · отправка в личку</span></div>
+        <div class="task-text">Найдите все значения параметра a, при каждом из которых система уравнений { 2x(x² + y² − y − 2) = |2x|(y − 2); y = x − a } имеет ровно три различных решения.</div>
+        <div class="hint-note" style="margin-top:0;">Прикрепите фото или скан решения в личном сообщении преподавателю.</div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header"><span class="task-num">Задание № 19</span><span class="task-badge">Часть 2 · отправка в личку</span></div>
+        <div class="task-text">Рейтинг спортсмена в некотором виде спорта рассчитывается следующим образом. Рассматривается процент соревнований (от общего числа соревнований прошедших с некоторой фиксированной даты до текущего момента), в которых спортсмен не попал в призёры, а также процент соревнований (также от общего числа соревнований прошедших с некоторой фиксированной даты до текущего момента), в которых спортсмен не принял участия. Оба процентных показателя округляются до целых чисел (по обычным правилам округления) и вычитаются из 100, получается текущий рейтинг спортсмена. а) Может ли округлённый процент соревнований, в которых спортсмен не попал в призёры, быть равен 97, если с момента появления рейтинга прошло не менее 32 соревнований? б) Может ли рейтинг спортсмена увеличиться после пропущенного соревнования? в) Пусть на данный момент спортсмен оказался в призёрах в 21 соревновании. При каком максимальном количестве соревнований, произошедших с момента появления рейтинга до текущего момента, рейтинг спортсмена будет не менее 62?</div>
+        <div class="hint-note" style="margin-top:0;">Прикрепите фото или скан решения в личном сообщении преподавателю.</div>
+      </div>
+    </div>
+
+    <div class="submit-bar">
+      <div style="font-weight:700; font-size:16px; margin-bottom:6px;">Проверка первой части и формирование отчёта</div>
+      <div class="hint-note" style="margin-top:0;">Задания № 13–19 сфотографируйте или оформите на планшете/листе и отправьте преподавателю в личные сообщения.</div>
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary" id="checkBtn">Проверить и отправить результат</button>
+      </div>
+
+      <div class="result-banner" id="resultBanner" hidden>
+        <div class="score-big" id="scoreText"></div>
+        <div id="deliveryStatus" role="status" style="font-size:14px;"></div>
+        <div class="actions-row">
+          <button type="button" class="btn btn-success" id="copyReportBtn">Скопировать отчёт</button>
+          <a class="btn" id="mailtoBtn">Открыть в почте</a>
+        </div>
+        <div class="hint-note" id="reportCopyStatus" role="status" hidden></div>
+        <pre class="report-preview" id="reportPreview"></pre>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="modal-card" id="emailModal" aria-labelledby="emailModalHeading">
+    <h2 id="emailModalHeading">Почта учителя</h2>
+    <p>Отчёты по первой части отправляются на <strong id="teacherEmailAddress"></strong>.</p>
+    <div>Ссылка для учеников</div>
+    <div class="link-box" id="generatedStudentLink"></div>
+    <div class="hint-note" id="modalCopyStatus" role="status" hidden></div>
+    <div class="actions-row">
+      <button type="button" class="btn" id="copyStudentLinkBtn">Скопировать ссылку</button>
+      <button type="button" class="btn" id="copyTeacherEmailBtn">Скопировать адрес</button>
+      <button type="button" class="btn" id="closeEmailModalBtn" autofocus>Закрыть</button>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const teacherEmail = "belaya_valeria@mail.ru";
+      const get = (id) => document.getElementById(id);
+      const nameInput = get("studentName");
+      const answers = [...document.querySelectorAll(".answer-input")].map((input, index) => ({
+        input,
+        number: index + 1,
+        status: get("status_" + (index + 1))
+      }));
+      const fields = [nameInput, ...answers.map(({ input }) => input)];
+      const checkBtn = get("checkBtn");
+      const clearAnswersBtn = get("clearAnswersBtn");
+      const resultBanner = get("resultBanner");
+      const deliveryStatus = get("deliveryStatus");
+      const reportPreview = get("reportPreview");
+      const reportCopyStatus = get("reportCopyStatus");
+      const mailtoBtn = get("mailtoBtn");
+      const emailModal = get("emailModal");
+      const emailAddress = get("teacherEmailAddress");
+      const studentLink = get("generatedStudentLink");
+      const modalCopyStatus = get("modalCopyStatus");
+
+      get("teacherEmailStatus").textContent = teacherEmail;
+      emailAddress.textContent = teacherEmail;
+      const pageUrl = new URL(location.href);
+      pageUrl.search = "";
+      pageUrl.hash = "";
+      studentLink.textContent = pageUrl.href;
+
+      get("openEmailModalBtn").addEventListener("click", () => {
+        modalCopyStatus.hidden = true;
+        emailModal.showModal();
+      });
+      get("closeEmailModalBtn").addEventListener("click", () => emailModal.close());
+
+      async function copyText(target, feedback) {
+        feedback.textContent = "Скопировано в буфер обмена.";
+        if (navigator.clipboard) {
+          const copied = await navigator.clipboard.writeText(target.textContent).then(() => true, () => false);
+          if (copied) {
+            feedback.hidden = false;
+            return;
+          }
+        }
+
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(target);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        if (document.execCommand("copy")) {
+          selection.removeAllRanges();
+        } else {
+          feedback.textContent = "Текст выделен. Скопируйте его через меню браузера или сочетанием клавиш Ctrl+C.";
+        }
+        feedback.hidden = false;
+      }
+
+      get("copyStudentLinkBtn").addEventListener("click", () => copyText(studentLink, modalCopyStatus));
+      get("copyTeacherEmailBtn").addEventListener("click", () => copyText(emailAddress, modalCopyStatus));
+      get("copyReportBtn").addEventListener("click", () => copyText(reportPreview, reportCopyStatus));
+
+      function normalizeAnswer(raw) {
+        const value = raw.trim().replace(/^−/, "-").replace(",", ".");
+        const parts = value.match(/^([+-]?)(\d*)(?:\.(\d+))?$/);
+        if (!parts || (!parts[2] && !parts[3])) return null;
+
+        const integer = parts[2].replace(/^0+/, "") || "0";
+        const fraction = (parts[3] || "").replace(/0+$/, "");
+        const sign = parts[1] === "-" ? "-" : "";
+        return sign + integer + (fraction ? "." + fraction : "");
+      }
+
+      function resetResult() {
+        if (resultBanner.hidden) return;
+        resultBanner.hidden = true;
+        reportCopyStatus.hidden = true;
+        answers.forEach(({ status }) => { status.hidden = true; });
+        checkBtn.disabled = false;
+      }
+
+      fields.forEach((field) => field.addEventListener("input", resetResult));
+      nameInput.addEventListener("input", () => nameInput.setCustomValidity(""));
+      clearAnswersBtn.addEventListener("click", () => {
+        answers.forEach(({ input }) => { input.value = ""; });
+        resetResult();
+        answers[0].input.focus();
+      });
+
+      checkBtn.addEventListener("click", async () => {
+        const studentName = nameInput.value.trim();
+        if (!studentName) {
+          nameInput.setCustomValidity("Введите имя и фамилию ученика.");
+          nameInput.reportValidity();
+          nameInput.focus();
+          return;
+        }
+        nameInput.setCustomValidity("");
+
+        let score = 0;
+        const lines = [
+          "ОТЧЁТ ПО ВАРИАНТУ ЕГЭ (Валерия Белая)",
+          "Ученик: " + studentName,
+          "Дата: " + new Date().toLocaleString("ru-RU"),
+          ""
+        ];
+
+        for (const { input, number, status } of answers) {
+          const raw = input.value.trim();
+          const correct = normalizeAnswer(raw) === input.dataset.answer;
+          if (correct) score += 1;
+          const verdict = correct ? "Верно" : raw ? "Неверно" : "Нет ответа";
+          status.className = "status-pill " + (correct ? "status-ok" : "status-err");
+          status.textContent = verdict;
+          status.hidden = false;
+          lines.push(`№ ${number}: ${raw || "—"} · ${verdict}`);
+        }
+
+        const total = `${score} из ${answers.length}`;
+        const subject = `Результат ЕГЭ — ${studentName} (${score}/${answers.length})`;
+        lines.push("", "Итого за часть 1: " + total);
+        const report = lines.join("\n");
+        get("scoreText").textContent = "Результат части 1: " + total;
+        reportPreview.textContent = report;
+        mailtoBtn.href = `mailto:${teacherEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(report)}`;
+        reportCopyStatus.hidden = true;
+        deliveryStatus.classList.remove("delivery-success");
+        deliveryStatus.textContent = "";
+        resultBanner.hidden = false;
+        resultBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+        if (location.protocol === "file:") {
+          deliveryStatus.textContent = "Автоотправка доступна на опубликованной странице. Из локального файла можно скопировать отчёт или открыть его в почте.";
+          return;
+        }
+
+        checkBtn.disabled = true;
+        clearAnswersBtn.disabled = true;
+        fields.forEach((field) => { field.readOnly = true; });
+        deliveryStatus.textContent = "Отправляем отчёт…";
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 15000);
+        let accepted = false;
+        try {
+          const response = await fetch(`https://formsubmit.co/ajax/${teacherEmail}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            signal: controller.signal,
+            body: JSON.stringify({ _subject: subject, name: studentName, score: total, message: report })
+          });
+          if (!response.ok) throw new Error(`FormSubmit HTTP ${response.status}`);
+          const data = await response.json();
+          if (data?.success === true || data?.success === "true") {
+            accepted = true;
+            deliveryStatus.classList.add("delivery-success");
+            deliveryStatus.textContent = `Сервис принял отчёт для отправки на ${teacherEmail}.`;
+          } else if (/needs activation|activate form/i.test(data?.message || "")) {
+            deliveryStatus.textContent = "FormSubmit запросил активацию. Учителю нужно открыть письмо от FormSubmit и нажать «Activate Form».";
+          } else {
+            deliveryStatus.textContent = "Сервис отклонил отправку. Попробуйте ещё раз или воспользуйтесь кнопкой «Открыть в почте».";
+          }
+        } catch {
+          deliveryStatus.textContent = "Не удалось получить подтверждение отправки. Можно повторить попытку или открыть отчёт в почте.";
+        } finally {
+          clearTimeout(timeout);
+          fields.forEach((field) => { field.readOnly = false; });
+          clearAnswersBtn.disabled = false;
+          checkBtn.disabled = accepted;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
